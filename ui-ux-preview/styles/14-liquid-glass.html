@@ -1,0 +1,127 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 - Liquid Glass</title>
+  <style>
+    :root {
+      --bg: #f2fbf8;
+      --surface: #ffffff;
+      --text: #10281e;
+      --muted: #3f5f54;
+      --line: #d8dee5;
+      --accent: #0f766e;
+      --accent-2: #115e59;
+      --focus: #064e3b;
+      --tint: #a7f3d0;
+      --radius: 16px;
+      --shadow: 0 12px 26px rgba(15,118,110,.14);
+      --pattern: linear-gradient(180deg, #f6fffb 0%, var(--bg) 60%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Verdana", "Geneva", sans-serif;
+      color: var(--text);
+      background: var(--pattern);
+      line-height: 1.62;
+    }
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; padding: 1.8rem 0; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .hero {
+      background: linear-gradient(145deg, #fff 0%, color-mix(in srgb, var(--tint) 35%, #fff 65%) 100%);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: .78rem; color: var(--muted); }
+    h1 { margin: .35rem 0 .45rem; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.06; font-family: "Cambria", "Garamond", serif; }
+    h2 { margin: 0 0 .45rem; font-size: 1.08rem; }
+    p { margin: 0; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+    .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .58rem; font-size: .82rem; background: #f8fbf9; color: var(--text); }
+    .hero-grid { display:grid; grid-template-columns: 2fr 1fr; gap:1rem; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+    ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .back { display:inline-block; text-decoration:none; color:#fff; background:var(--accent); border-radius:10px; padding:.56rem .95rem; font-weight:650; margin-top:.9rem; }
+    .back:hover { background: var(--accent-2); }
+    .meta { margin-top:.58rem; font-size:.92rem; color:var(--accent-2); font-weight:600; }
+    .palette { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:.55rem; }
+    .sw { border:1px solid var(--line); border-radius:10px; min-height:64px; padding:.45rem; font-size:.8rem; }
+    .sw strong { display:block; margin-bottom:.2rem; font-size:.74rem; }
+    a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-label="Liquid Glass 风格页面">
+    <section class="hero-grid">
+      <article class="panel hero">
+        <div class="eyebrow">Style 14 / General Styles</div>
+        <h1>Liquid Glass</h1>
+        <p>第二轮精修：强调该风格的独特视觉语气，同时保持 ui-ux-pro-max 的可访问性与交付规范。</p>
+        <p class="meta">Best for: Premium SaaS, high-end e-commerce</p>
+        <div class="chips">
+          <span class="chip">Liquid</span>
+          <span class="chip">Glass</span>
+        </div>
+        <a class="back" href="../index.html">返回导航站</a>
+      </article>
+      <aside class="panel" aria-label="风格策略卡">
+        <h2>风格策略</h2>
+        <ul>
+          <li>建议使用半透明层与柔和渐变，保持边界清晰。</li>
+          <li>交互时长建议 150-300ms，优先 transform/opacity。</li>
+          <li>hover/focus/active 状态同时可感知，适配键盘用户。</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>内容结构建议</h2>
+        <p>采用“价值主张 → 关键信息块 → 行动路径”的结构，确保用户在短时间内理解页面目标。</p>
+      </article>
+      <article class="panel">
+        <h2>排版建议</h2>
+        <ul>
+          <li>标题和正文层级差值清晰，避免同级竞争。</li>
+          <li>正文行高 1.5-1.75，每行长度控制在可读范围。</li>
+          <li>关键数字或标签尽量与文本形成视觉锚点。</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>可访问性检查</h2>
+        <ul>
+          <li>正文对比度 >= 4.5:1，关键控件对比度更高。</li>
+          <li>键盘导航可达，焦点态在浅/深背景都清晰。</li>
+          <li>375px/768px/1024px 断点下无横向滚动。</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>反模式</h2>
+        <ul>
+          <li>视觉效果喧宾夺主，影响核心信息读取。</li>
+          <li>状态样式仅靠颜色变化，缺少形态/文字辅助。</li>
+          <li>模块间距节奏不一致，破坏整体可扫描性。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>风格色板（示例）</h2>
+      <div class="palette">
+        <div class="sw" style="background:#f2fbf8;"><strong>Background</strong>#f2fbf8</div>
+        <div class="sw" style="background:#ffffff;"><strong>Surface</strong>#FFFFFF</div>
+        <div class="sw" style="background:#10281e; color:#fff;"><strong>Text</strong>#10281e</div>
+        <div class="sw" style="background:#0f766e; color:#fff;"><strong>Accent</strong>#0f766e</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
