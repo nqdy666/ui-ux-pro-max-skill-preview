@@ -5,40 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>57 - Storytelling-Driven</title>
   <style>
-    :root {
-      --bg: #fffdf2;
-      --surface: #ffffff;
-      --text: #2b220a;
-      --muted: #6b5f2f;
-      --line: #d8dee5;
-      --accent: #ca8a04;
-      --accent-2: #a16207;
-      --focus: #854d0e;
-      --tint: #fde68a;
-      --radius: 8px;
-      --shadow: 0 10px 20px rgba(133,77,14,.14);
-      --pattern: repeating-linear-gradient(45deg, #fffdf2 0 12px, #fff9db 12px 24px);
-    }
+    :root { --bg:#fffdf2; --surface:#ffffff; --text:#2b220a; --muted:#6b5f2f; --line:#d8dee5; --accent:#ca8a04; --accent-2:#a16207; --focus:#854d0e; --tint:#fde68a; --radius:8px; --shadow:0 10px 20px rgba(133,77,14,.14); --pattern:repeating-linear-gradient(45deg, #fffdf2 0 12px, #fff9db 12px 24px); }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Courier New", "Lucida Console", monospace;
-      color: var(--text);
-      background: var(--pattern);
-      line-height: 1.62;
-    }
+    body { margin: 0; font-family: "Courier New", "Lucida Console", monospace; color: var(--text); background: var(--pattern); line-height: 1.62; }
     .wrap { width: min(1120px, 92vw); margin: 0 auto; padding: 1.8rem 0; }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1rem;
-    }
-    .hero {
-      background: linear-gradient(145deg, #fff 0%, color-mix(in srgb, var(--tint) 35%, #fff 65%) 100%);
-    }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+    .hero { background: linear-gradient(145deg, #fff 0%, color-mix(in srgb, var(--tint) 35%, #fff 65%) 100%); }
     .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: .78rem; color: var(--muted); }
     h1 { margin: .35rem 0 .45rem; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.06; font-family: "Impact", "Arial Black", sans-serif; }
     h2 { margin: 0 0 .45rem; font-size: 1.08rem; }
@@ -54,8 +26,17 @@
     .palette { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:.55rem; }
     .sw { border:1px solid var(--line); border-radius:10px; min-height:64px; padding:.45rem; font-size:.8rem; }
     .sw strong { display:block; margin-bottom:.2rem; font-size:.74rem; }
-    a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(2,1fr); } }
+    .demo-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:1rem; }
+    .demo-card { border:1px solid var(--line); border-radius: calc(var(--radius) - 4px); padding:.8rem; background: #fff; }
+    .demo-btns { display:flex; gap:.6rem; flex-wrap:wrap; margin:.45rem 0 .7rem; }
+    .btn-primary { border:0; border-radius:10px; padding:.55rem .85rem; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+    .btn-secondary { border:1px solid var(--line); border-radius:10px; padding:.55rem .85rem; background:#fff; color:var(--text); font-weight:600; cursor:pointer; }
+    .input { width:100%; padding:.58rem .65rem; border:1px solid var(--line); border-radius:10px; margin-top:.35rem; }
+    .kpi { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; }
+    .kpi .item { border:1px dashed var(--line); border-radius:10px; padding:.6rem; }
+    .kpi strong { display:block; font-size:1.05rem; color:var(--text); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(2,1fr); } .demo-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -66,10 +47,8 @@
         <h1>Storytelling-Driven</h1>
         <p>第二轮精修：强调该风格的独特视觉语气，同时保持 ui-ux-pro-max 的可访问性与交付规范。</p>
         <p class="meta">Best for: Brands, agencies, nonprofits</p>
-        <div class="chips">
-          <span class="chip">Storytelling</span>
-          <span class="chip">Driven</span>
-        </div>
+        <div class="chips"><span class="chip">Storytelling</span>
+          <span class="chip">Driven</span></div>
         <a class="back" href="../index.html">返回导航站</a>
       </article>
       <aside class="panel" aria-label="风格策略卡">
@@ -83,35 +62,39 @@
     </section>
 
     <section class="grid">
-      <article class="panel">
-        <h2>内容结构建议</h2>
-        <p>采用“价值主张 → 关键信息块 → 行动路径”的结构，确保用户在短时间内理解页面目标。</p>
-      </article>
-      <article class="panel">
-        <h2>排版建议</h2>
-        <ul>
-          <li>标题和正文层级差值清晰，避免同级竞争。</li>
-          <li>正文行高 1.5-1.75，每行长度控制在可读范围。</li>
-          <li>关键数字或标签尽量与文本形成视觉锚点。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h2>可访问性检查</h2>
-        <ul>
-          <li>正文对比度 >= 4.5:1，关键控件对比度更高。</li>
-          <li>键盘导航可达，焦点态在浅/深背景都清晰。</li>
-          <li>375px/768px/1024px 断点下无横向滚动。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h2>反模式</h2>
-        <ul>
-          <li>视觉效果喧宾夺主，影响核心信息读取。</li>
-          <li>状态样式仅靠颜色变化，缺少形态/文字辅助。</li>
-          <li>模块间距节奏不一致，破坏整体可扫描性。</li>
-        </ul>
-      </article>
+      <article class="panel"><h2>内容结构建议</h2><p>采用“价值主张 → 关键信息块 → 行动路径”的结构，确保用户在短时间内理解页面目标。</p></article>
+      <article class="panel"><h2>排版建议</h2><ul><li>标题和正文层级差值清晰，避免同级竞争。</li><li>正文行高 1.5-1.75，每行长度控制在可读范围。</li><li>关键数字或标签尽量与文本形成视觉锚点。</li></ul></article>
+      <article class="panel"><h2>可访问性检查</h2><ul><li>正文对比度 >= 4.5:1，关键控件对比度更高。</li><li>键盘导航可达，焦点态在浅/深背景都清晰。</li><li>375px/768px/1024px 断点下无横向滚动。</li></ul></article>
+      <article class="panel"><h2>反模式</h2><ul><li>视觉效果喧宾夺主，影响核心信息读取。</li><li>状态样式仅靠颜色变化，缺少形态/文字辅助。</li><li>模块间距节奏不一致，破坏整体可扫描性。</li></ul></article>
     </section>
+
+    <section class="panel">
+  <h2>示例组件区</h2>
+  <div class="demo-grid">
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">Hero + CTA 组件</h3>
+      <p style="margin:0;">主价值陈述与行动按钮组合。</p>
+      <div style="margin:.55rem 0; padding:.6rem; border:1px dashed var(--line); border-radius:10px;">
+        <strong style="display:block;">Build faster with Storytelling-Driven</strong>
+        <span style="font-size:.9rem; color:var(--muted);">从发现问题到上线验证，一套工作流完成。</span>
+      </div>
+      <div class="demo-btns">
+        <button class="btn-primary" type="button">Start Free Trial</button>
+        <button class="btn-secondary" type="button">Book a Demo</button>
+      </div>
+    </div>
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">信任组件</h3>
+      <div class="kpi" style="margin-bottom:.45rem;">
+        <div class="item"><span>Users</span><strong>12,400+</strong></div>
+        <div class="item"><span>Rating</span><strong>4.8/5</strong></div>
+        <div class="item"><span>Uptime</span><strong>99.95%</strong></div>
+        <div class="item"><span>Support</span><strong>24/7</strong></div>
+      </div>
+      <p style="font-size:.9rem; color:var(--muted);">可搭配 Logo 墙、客户评价、保障条款。</p>
+    </div>
+  </div>
+</section>
 
     <section class="panel">
       <h2>风格色板（示例）</h2>
@@ -125,3 +108,4 @@
   </main>
 </body>
 </html>
+

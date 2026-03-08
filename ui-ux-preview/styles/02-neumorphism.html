@@ -5,116 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>02 - Neumorphism</title>
   <style>
-    :root {
-      --bg: #e7eee7;
-      --surface: #e7eee7;
-      --ink: #1b2a22;
-      --muted: #4f6558;
-      --accent: #2f7a59;
-      --accent-dark: #255f46;
-      --light: rgba(255,255,255,.92);
-      --dark: rgba(121,145,128,.36);
-    }
+    :root { --bg: #e7eee7; --surface: #e7eee7; --ink: #1b2a22; --muted: #4f6558; --accent: #2f7a59; --accent-dark: #255f46; --light: rgba(255,255,255,.92); --dark: rgba(121,145,128,.36); }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: radial-gradient(circle at 10% 0%, #f5faf4 0%, var(--bg) 58%);
-      line-height: 1.6;
-    }
+    body { margin: 0; font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: var(--ink); background: radial-gradient(circle at 10% 0%, #f5faf4 0%, var(--bg) 58%); line-height: 1.6; }
     .wrap { width: min(1080px, 92vw); margin: 0 auto; padding: 2rem 0; }
-    .surface {
-      background: var(--surface);
-      border-radius: 24px;
-      box-shadow: 14px 14px 28px var(--dark), -14px -14px 28px var(--light);
-    }
-    header {
-      padding: 1.3rem;
-      margin-bottom: 1rem;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1rem;
-    }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: .11em;
-      font-size: .75rem;
-      color: var(--muted);
-    }
-    h1 {
-      margin: .32rem 0 .5rem;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1.05;
-    }
+    .surface { background: var(--surface); border-radius: 24px; box-shadow: 14px 14px 28px var(--dark), -14px -14px 28px var(--light); }
+    header { padding: 1.3rem; margin-bottom: 1rem; display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: .75rem; color: var(--muted); }
+    h1 { margin: .32rem 0 .5rem; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; }
     .lead { margin: 0; color: var(--muted); max-width: 56ch; }
-    .back {
-      display: inline-block;
-      text-decoration: none;
-      color: #fff;
-      background: var(--accent);
-      border-radius: 999px;
-      padding: .58rem 1rem;
-      font-weight: 700;
-      margin-top: .95rem;
-      box-shadow: 8px 8px 16px var(--dark), -8px -8px 16px var(--light);
-    }
+    .back { display: inline-block; text-decoration: none; color: #fff; background: var(--accent); border-radius: 999px; padding: .58rem 1rem; font-weight: 700; margin-top: .95rem; box-shadow: 8px 8px 16px var(--dark), -8px -8px 16px var(--light); }
     .back:hover { background: var(--accent-dark); }
-    .summary {
-      padding: 1rem;
-      border-radius: 18px;
-      box-shadow: inset 7px 7px 14px rgba(121,145,128,.35), inset -7px -7px 14px rgba(255,255,255,.84);
-    }
+    .summary { padding: 1rem; border-radius: 18px; box-shadow: inset 7px 7px 14px rgba(121,145,128,.35), inset -7px -7px 14px rgba(255,255,255,.84); }
     .summary h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
     .summary p { margin: 0; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1rem;
-    }
-    .panel {
-      padding: 1rem;
-      border-radius: 20px;
-      box-shadow: inset 7px 7px 14px rgba(121,145,128,.33), inset -7px -7px 14px rgba(255,255,255,.86);
-    }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .panel { padding: 1rem; border-radius: 20px; box-shadow: inset 7px 7px 14px rgba(121,145,128,.33), inset -7px -7px 14px rgba(255,255,255,.86); }
     .wide { grid-column: span 8; }
     .side { grid-column: span 4; }
     .half { grid-column: span 6; }
     .full { grid-column: 1 / -1; }
     h2 { margin: 0 0 .5rem; font-size: 1.08rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .chip {
-      padding: .24rem .55rem;
-      border-radius: 999px;
-      font-size: .82rem;
-      box-shadow: 4px 4px 8px var(--dark), -4px -4px 8px var(--light);
-      background: var(--surface);
-    }
+    .chip { padding: .24rem .55rem; border-radius: 999px; font-size: .82rem; box-shadow: 4px 4px 8px var(--dark), -4px -4px 8px var(--light); background: var(--surface); }
     .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .45rem; }
-    .sw {
-      min-height: 72px;
-      border-radius: 14px;
-      padding: .55rem;
-      font-size: .8rem;
-      box-shadow: 4px 4px 8px rgba(121,145,128,.3), -4px -4px 8px rgba(255,255,255,.8);
-    }
+    .sw { min-height: 72px; border-radius: 14px; padding: .55rem; font-size: .8rem; box-shadow: 4px 4px 8px rgba(121,145,128,.3), -4px -4px 8px rgba(255,255,255,.8); }
     .sw strong { display: block; font-size: .74rem; margin-bottom: .25rem; }
     ul { margin: 0; padding-left: 1.1rem; }
-    .footer {
-      margin-top: 1rem;
-      padding: .5rem 0 .4rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .8rem;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 980px) {
-      header { grid-template-columns: 1fr; }
-      .wide, .side, .half, .full { grid-column: 1 / -1; }
-      .palette { grid-template-columns: repeat(2, 1fr); }
-    }
+    .demo-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; }
+    .demo-card { border-radius:16px; padding:.85rem; box-shadow: inset 5px 5px 10px rgba(121,145,128,.28), inset -5px -5px 10px rgba(255,255,255,.8); }
+    .demo-btns { display:flex; gap:.6rem; flex-wrap:wrap; margin:.5rem 0 .7rem; }
+    .btn-primary { border:0; border-radius:999px; padding:.55rem .92rem; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+    .btn-secondary { border:1px solid rgba(121,145,128,.35); border-radius:999px; padding:.55rem .92rem; background:transparent; color:var(--ink); font-weight:600; cursor:pointer; }
+    .input { width:100%; padding:.58rem .65rem; border:1px solid rgba(121,145,128,.35); border-radius:999px; margin-top:.35rem; background:#edf3ed; }
+    .kpi { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; }
+    .kpi .item { border-radius:12px; padding:.6rem; box-shadow: inset 4px 4px 8px rgba(121,145,128,.25), inset -4px -4px 8px rgba(255,255,255,.75); }
+    .kpi strong { display:block; font-size:1.05rem; }
+    .footer { margin-top: 1rem; padding: .5rem 0 .4rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    @media (max-width: 980px) { header { grid-template-columns: 1fr; } .wide, .side, .half, .full { grid-column: 1 / -1; } .palette { grid-template-columns: repeat(2, 1fr); } .demo-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -126,79 +54,44 @@
         <p class="lead">以“软实体”感为核心：柔和高光 + 阴影塑造可触感组件。适合强调舒缓和亲和体验的产品，但必须严格控制对比度与可读性。</p>
         <a class="back" href="../index.html">返回导航站</a>
       </section>
-      <aside class="summary" aria-label="风格摘要">
-        <h2>风格摘要</h2>
-        <p>Best for: wellness / meditation / health tools</p>
-        <p>Key effects: soft shadow, gentle hover, calm motion</p>
-        <p>A11y focus: contrast, focus ring, clear action states</p>
-      </aside>
+      <aside class="summary" aria-label="风格摘要"><h2>风格摘要</h2><p>Best for: wellness / meditation / health tools</p><p>Key effects: soft shadow, gentle hover, calm motion</p><p>A11y focus: contrast, focus ring, clear action states</p></aside>
     </header>
 
     <main class="grid" aria-label="Neumorphism 设计系统内容">
-      <section class="panel wide surface">
-        <h2>设计系统定位</h2>
-        <p>依据技能中的“Style Selection + UX + Accessibility”组合：保留 Neumorphism 的触感语言，同时避免低对比造成的可访问性问题。</p>
-        <div class="chips" style="margin-top:.55rem;">
-          <span class="chip">Soft Shadow</span>
-          <span class="chip">Rounded Geometry</span>
-          <span class="chip">Low-Noise Surface</span>
-          <span class="chip">Calm Interaction</span>
-          <span class="chip">Readable Contrast</span>
-        </div>
-      </section>
-
-      <section class="panel side surface">
-        <h2>组件建议</h2>
-        <ul>
-          <li>卡片、按钮、表单控件使用统一圆角和阴影半径。</li>
-          <li>禁用状态采用亮度变化，不仅靠颜色区分。</li>
-          <li>重要按钮采用强调色，避免全部组件同层级。</li>
-        </ul>
-      </section>
-
-      <section class="panel half surface">
-        <h2>配色系统（Color Mood）</h2>
-        <div class="palette">
-          <div class="sw" style="background:#e7eee7;"><strong>Base</strong>#E7EEE7</div>
-          <div class="sw" style="background:#f5faf4;"><strong>Highlight</strong>#F5FAF4</div>
-          <div class="sw" style="background:#1b2a22;color:#fff;"><strong>Text</strong>#1B2A22</div>
-          <div class="sw" style="background:#2f7a59;color:#fff;"><strong>Accent</strong>#2F7A59</div>
-        </div>
-      </section>
-
-      <section class="panel half surface">
-        <h2>字体与动效（Typography + Motion）</h2>
-        <ul>
-          <li>正文行高 1.6 左右，保持轻松阅读节奏。</li>
-          <li>微交互动效 180-300ms，避免剧烈位移与弹跳。</li>
-          <li>优先 `transform` / `opacity`，减少布局抖动。</li>
-        </ul>
-      </section>
-
-      <section class="panel full surface">
-        <h2>反模式（Anti-patterns）</h2>
-        <ul>
-          <li>所有元素都做内凹/外凸，导致信息层级失真。</li>
-          <li>文字色过浅，背景过亮，阅读对比不足。</li>
-          <li>悬停仅靠阴影变化，没有焦点态与语义反馈。</li>
-        </ul>
-      </section>
-
-      <section class="panel full surface">
-        <h2>交付前检查（Pre-delivery Checklist）</h2>
-        <ul>
-          <li>正文对比度 >= 4.5:1，关键按钮对比度更高。</li>
-          <li>键盘导航可达，焦点轮廓在浅色背景上可见。</li>
-          <li>移动端 375px 无横向滚动，卡片间距不拥挤。</li>
-          <li>每个交互元素在 hover/focus/active 都有明确反馈。</li>
-        </ul>
-      </section>
+      <section class="panel wide surface"><h2>设计系统定位</h2><p>依据技能中的“Style Selection + UX + Accessibility”组合：保留 Neumorphism 的触感语言，同时避免低对比造成的可访问性问题。</p><div class="chips" style="margin-top:.55rem;"><span class="chip">Soft Shadow</span><span class="chip">Rounded Geometry</span><span class="chip">Low-Noise Surface</span><span class="chip">Calm Interaction</span><span class="chip">Readable Contrast</span></div></section>
+      <section class="panel side surface"><h2>组件建议</h2><ul><li>卡片、按钮、表单控件使用统一圆角和阴影半径。</li><li>禁用状态采用亮度变化，不仅靠颜色区分。</li><li>重要按钮采用强调色，避免全部组件同层级。</li></ul></section>
+      <section class="panel half surface"><h2>配色系统（Color Mood）</h2><div class="palette"><div class="sw" style="background:#e7eee7;"><strong>Base</strong>#E7EEE7</div><div class="sw" style="background:#f5faf4;"><strong>Highlight</strong>#F5FAF4</div><div class="sw" style="background:#1b2a22;color:#fff;"><strong>Text</strong>#1B2A22</div><div class="sw" style="background:#2f7a59;color:#fff;"><strong>Accent</strong>#2F7A59</div></div></section>
+      <section class="panel half surface"><h2>字体与动效（Typography + Motion）</h2><ul><li>正文行高 1.6 左右，保持轻松阅读节奏。</li><li>微交互动效 180-300ms，避免剧烈位移与弹跳。</li><li>优先 transform / opacity，减少布局抖动。</li></ul></section>
+      <section class="panel full surface"><h2>反模式（Anti-patterns）</h2><ul><li>所有元素都做内凹/外凸，导致信息层级失真。</li><li>文字色过浅，背景过亮，阅读对比不足。</li><li>悬停仅靠阴影变化，没有焦点态与语义反馈。</li></ul></section>
+      <section class="panel full surface"><h2>交付前检查（Pre-delivery Checklist）</h2><ul><li>正文对比度 >= 4.5:1，关键按钮对比度更高。</li><li>键盘导航可达，焦点轮廓在浅色背景上可见。</li><li>移动端 375px 无横向滚动，卡片间距不拥挤。</li><li>每个交互元素在 hover/focus/active 都有明确反馈。</li></ul></section>
+      <section class="panel">
+  <h2>示例组件区</h2>
+  <div class="demo-grid">
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">操作组件</h3>
+      <p style="margin:0;">展示按钮层级与表单输入状态。</p>
+      <div class="demo-btns">
+        <button class="btn-primary" type="button">Primary Action</button>
+        <button class="btn-secondary" type="button">Secondary</button>
+      </div>
+      <label for="demo-input-2" style="font-size:.9rem; color:var(--muted);">示例输入</label>
+      <input id="demo-input-2" class="input" type="text" placeholder="输入关键词，例如：Neumorphism">
+    </div>
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">数据组件</h3>
+      <div class="kpi">
+        <div class="item"><span>CTR</span><strong>6.8%</strong></div>
+        <div class="item"><span>Conv.</span><strong>3.2%</strong></div>
+        <div class="item"><span>Engagement</span><strong>+18%</strong></div>
+        <div class="item"><span>NPS</span><strong>52</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
     </main>
 
-    <div class="footer">
-      <span>Style 02 已按技能规则增强：触感视觉 + 可访问性约束并行。</span>
-      <a class="back" href="../index.html">返回风格列表</a>
-    </div>
+    <div class="footer"><span>Style 02 已按技能规则增强：触感视觉 + 可访问性约束并行。</span><a class="back" href="../index.html">返回风格列表</a></div>
   </div>
 </body>
 </html>
+

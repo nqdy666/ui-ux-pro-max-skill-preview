@@ -10,13 +10,16 @@
     body { margin:0; font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; color:var(--text); background:radial-gradient(circle at 0% 0%, #eaf5ee 0%, transparent 40%), linear-gradient(180deg, #f8faf8 0%, var(--bg) 65%); line-height:1.6; }
     .skip-link { position:absolute; left:-9999px; top:0; background:#111827; color:#fff; padding:.65rem .9rem; z-index:99; }
     .skip-link:focus { left:.5rem; top:.5rem; }
-    a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    a:focus-visible, button:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
     .container { width:min(1220px,94vw); margin:0 auto; }
     header { padding:2rem 0 1rem; }
     h1 { margin:0; font-size:clamp(1.7rem,3vw,2.5rem); }
     .lead { margin-top:.55rem; color:var(--muted); max-width:80ch; }
     .summary { margin-top:.9rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.6rem; }
     .pill { border:1px solid var(--line); border-radius:999px; padding:.35rem .65rem; background:#fff; color:#2f4152; font-size:.88rem; }
+    .lang-switch { margin-top:.8rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+    .lang-btn { border:1px solid var(--line); background:#fff; color:var(--text); border-radius:999px; padding:.28rem .7rem; cursor:pointer; font-size:.85rem; }
+    .lang-btn[aria-pressed="true"] { background:var(--brand); color:#fff; border-color:var(--brand); }
     .block { margin:.9rem 0 1.2rem; }
     .block h2 { margin:0 0 .6rem; font-size:1.2rem; border-left:4px solid var(--brand); padding-left:.55rem; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.75rem; }
@@ -27,108 +30,475 @@
     .card p { margin:0; color:var(--muted); font-size:.92rem; }
     .meta { margin-top:.45rem; font-size:.8rem; color:#0f4c5c; }
     footer { color:var(--muted); padding:.5rem 0 1.8rem; font-size:.95rem; }
+    body[data-lang="zh"] .lang-en, body[data-lang="zh"] .lang-sep { display:none; }
+    body[data-lang="en"] .lang-zh, body[data-lang="en"] .lang-sep { display:none; }
+    body[data-lang="bi"] .lang-zh, body[data-lang="bi"] .lang-en, body[data-lang="bi"] .lang-sep { display:inline; }
   </style>
 </head>
-<body>
-  <a href="#main" class="skip-link">跳过导航，直达内容</a>
+<body data-lang="bi">
+  <a href="#main" class="skip-link"><span class="lang-zh">跳过导航，直达内容</span><span class="lang-sep"> / </span><span class="lang-en">Skip to content</span></a>
+
   <header class="container" role="banner">
-    <h1>UI-UX Pro Max 风格导航站</h1>
-    <p class="lead">已接入全部 67 种风格静态页面。每个卡片可点击进入对应风格页，页面结构统一包含：设计系统定位、配色排版建议、交互建议、反模式与检查清单。</p>
-    <div class="summary" aria-label="技能覆盖范围">
-      <span class="pill">67 Styles</span>
-      <span class="pill">96 Color Palettes</span>
-      <span class="pill">57 Font Pairings</span>
-      <span class="pill">99 UX Guidelines</span>
-      <span class="pill">25 Chart Types</span>
-      <span class="pill">Accessibility First</span>
+    <h1><span class="lang-zh">UI-UX Pro Max 风格导航站</span><span class="lang-sep"> / </span><span class="lang-en">UI-UX Pro Max Style Navigator</span></h1>
+    <p class="lead"><span class="lang-zh">已接入全部 67 种风格静态页面。每个卡片可点击进入对应风格页，页面结构统一包含：设计系统定位、配色排版建议、交互建议、反模式与检查清单。</span><span class="lang-sep"> / </span><span class="lang-en">All 67 style pages are connected. Each card opens its style page with a unified structure: design-system positioning, color/typography guidance, interaction suggestions, anti-patterns, and checklist.</span></p>
+
+    <div class="summary" aria-label="Skill coverage">
+      <span class="pill"><span class="lang-zh">67 种风格</span><span class="lang-sep"> / </span><span class="lang-en">67 Styles</span></span>
+      <span class="pill"><span class="lang-zh">96 套配色方案</span><span class="lang-sep"> / </span><span class="lang-en">96 Color Palettes</span></span>
+      <span class="pill"><span class="lang-zh">57 组字体搭配</span><span class="lang-sep"> / </span><span class="lang-en">57 Font Pairings</span></span>
+      <span class="pill"><span class="lang-zh">99 条 UX 规范</span><span class="lang-sep"> / </span><span class="lang-en">99 UX Guidelines</span></span>
+      <span class="pill"><span class="lang-zh">25 种图表类型</span><span class="lang-sep"> / </span><span class="lang-en">25 Chart Types</span></span>
+      <span class="pill"><span class="lang-zh">可访问性优先</span><span class="lang-sep"> / </span><span class="lang-en">Accessibility First</span></span>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      <button class="lang-btn" data-lang="bi" aria-pressed="true">双语 / Bilingual</button>
     </div>
   </header>
 
-  <main id="main" class="container" aria-label="风格目录">
+  <main id="main" class="container" aria-label="Style catalog">
 <section class="block" aria-label="General Styles">
-  <h2>General Styles</h2>
+  <h2><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></h2>
   <div class="grid">
-    <article class="card"><div class="num">01</div><h3><a href="./styles/01-minimalism-swiss.html">Minimalism & Swiss Style</a></h3><p>Enterprise apps, dashboards, documentation</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">02</div><h3><a href="./styles/02-neumorphism.html">Neumorphism</a></h3><p>Health/wellness apps, meditation platforms</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">03</div><h3><a href="./styles/03-glassmorphism.html">Glassmorphism</a></h3><p>Modern SaaS, financial dashboards</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">04</div><h3><a href="./styles/04-brutalism.html">Brutalism</a></h3><p>Design portfolios, artistic projects</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">05</div><h3><a href="./styles/05-3d-and-hyperrealism.html">3D & Hyperrealism</a></h3><p>Gaming, product showcase, immersive</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">06</div><h3><a href="./styles/06-vibrant-and-block-based.html">Vibrant & Block-based</a></h3><p>Startups, creative agencies, gaming</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">07</div><h3><a href="./styles/07-dark-mode-oled.html">Dark Mode (OLED)</a></h3><p>Night-mode apps, coding platforms</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">08</div><h3><a href="./styles/08-accessible-and-ethical.html">Accessible & Ethical</a></h3><p>Government, healthcare, education</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">09</div><h3><a href="./styles/09-claymorphism.html">Claymorphism</a></h3><p>Educational apps, children's apps, SaaS</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">10</div><h3><a href="./styles/10-aurora-ui.html">Aurora UI</a></h3><p>Modern SaaS, creative agencies</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">11</div><h3><a href="./styles/11-retro-futurism.html">Retro-Futurism</a></h3><p>Gaming, entertainment, music platforms</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">12</div><h3><a href="./styles/12-flat-design.html">Flat Design</a></h3><p>Web apps, mobile apps, startup MVPs</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">13</div><h3><a href="./styles/13-skeuomorphism.html">Skeuomorphism</a></h3><p>Legacy apps, gaming, premium products</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">14</div><h3><a href="./styles/14-liquid-glass.html">Liquid Glass</a></h3><p>Premium SaaS, high-end e-commerce</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">15</div><h3><a href="./styles/15-motion-driven.html">Motion-Driven</a></h3><p>Portfolio sites, storytelling platforms</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">16</div><h3><a href="./styles/16-micro-interactions.html">Micro-interactions</a></h3><p>Mobile apps, touchscreen UIs</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">17</div><h3><a href="./styles/17-inclusive-design.html">Inclusive Design</a></h3><p>Public services, education, healthcare</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">18</div><h3><a href="./styles/18-zero-interface.html">Zero Interface</a></h3><p>Voice assistants, AI platforms</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">19</div><h3><a href="./styles/19-soft-ui-evolution.html">Soft UI Evolution</a></h3><p>Modern enterprise apps, SaaS</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">20</div><h3><a href="./styles/20-neubrutalism.html">Neubrutalism</a></h3><p>Gen Z brands, startups, Figma-style</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">21</div><h3><a href="./styles/21-bento-box-grid.html">Bento Box Grid</a></h3><p>Dashboards, product pages, portfolios</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">22</div><h3><a href="./styles/22-y2k-aesthetic.html">Y2K Aesthetic</a></h3><p>Fashion brands, music, Gen Z</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">23</div><h3><a href="./styles/23-cyberpunk-ui.html">Cyberpunk UI</a></h3><p>Gaming, tech products, crypto apps</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">24</div><h3><a href="./styles/24-organic-biophilic.html">Organic Biophilic</a></h3><p>Wellness apps, sustainability brands</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">25</div><h3><a href="./styles/25-ai-native-ui.html">AI-Native UI</a></h3><p>AI products, chatbots, copilots</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">26</div><h3><a href="./styles/26-memphis-design.html">Memphis Design</a></h3><p>Creative agencies, music, youth brands</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">27</div><h3><a href="./styles/27-vaporwave.html">Vaporwave</a></h3><p>Music platforms, gaming, portfolios</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">28</div><h3><a href="./styles/28-dimensional-layering.html">Dimensional Layering</a></h3><p>Dashboards, card layouts, modals</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">29</div><h3><a href="./styles/29-exaggerated-minimalism.html">Exaggerated Minimalism</a></h3><p>Fashion, architecture, portfolios</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">30</div><h3><a href="./styles/30-kinetic-typography.html">Kinetic Typography</a></h3><p>Hero sections, marketing sites</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">31</div><h3><a href="./styles/31-parallax-storytelling.html">Parallax Storytelling</a></h3><p>Brand storytelling, product launches</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">32</div><h3><a href="./styles/32-swiss-modernism-2-0.html">Swiss Modernism 2.0</a></h3><p>Corporate sites, architecture, editorial</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">33</div><h3><a href="./styles/33-hud-sci-fi-fui.html">HUD / Sci-Fi FUI</a></h3><p>Sci-fi games, space tech, cybersecurity</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">34</div><h3><a href="./styles/34-pixel-art.html">Pixel Art</a></h3><p>Indie games, retro tools, creative</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">35</div><h3><a href="./styles/35-bento-grids.html">Bento Grids</a></h3><p>Product features, dashboards, personal</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">36</div><h3><a href="./styles/36-spatial-ui-visionos.html">Spatial UI (VisionOS)</a></h3><p>Spatial computing apps, VR/AR</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">37</div><h3><a href="./styles/37-e-ink-paper.html">E-Ink / Paper</a></h3><p>Reading apps, digital newspapers</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">38</div><h3><a href="./styles/38-gen-z-chaos-maximalism.html">Gen Z Chaos / Maximalism</a></h3><p>Gen Z lifestyle, music artists</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">39</div><h3><a href="./styles/39-biomimetic-organic-2-0.html">Biomimetic / Organic 2.0</a></h3><p>Sustainability tech, biotech, health</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">40</div><h3><a href="./styles/40-anti-polish-raw-aesthetic.html">Anti-Polish / Raw Aesthetic</a></h3><p>Creative portfolios, artist sites</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">41</div><h3><a href="./styles/41-tactile-digital-deformable-ui.html">Tactile Digital / Deformable UI</a></h3><p>Modern mobile apps, playful brands</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">42</div><h3><a href="./styles/42-nature-distilled.html">Nature Distilled</a></h3><p>Wellness brands, sustainable products</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">43</div><h3><a href="./styles/43-interactive-cursor-design.html">Interactive Cursor Design</a></h3><p>Creative portfolios, interactive</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">44</div><h3><a href="./styles/44-voice-first-multimodal.html">Voice-First Multimodal</a></h3><p>Voice assistants, accessibility apps</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">45</div><h3><a href="./styles/45-3d-product-preview.html">3D Product Preview</a></h3><p>E-commerce, furniture, fashion</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">46</div><h3><a href="./styles/46-gradient-mesh-aurora-evolved.html">Gradient Mesh / Aurora Evolved</a></h3><p>Hero sections, backgrounds, creative</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">47</div><h3><a href="./styles/47-editorial-grid-magazine.html">Editorial Grid / Magazine</a></h3><p>News sites, blogs, magazines</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">48</div><h3><a href="./styles/48-chromatic-aberration-rgb-split.html">Chromatic Aberration / RGB Split</a></h3><p>Music platforms, gaming, tech</p><div class="meta">General Styles</div></article>
-    <article class="card"><div class="num">49</div><h3><a href="./styles/49-vintage-analog-retro-film.html">Vintage Analog / Retro Film</a></h3><p>Photography, music/vinyl brands</p><div class="meta">General Styles</div></article>
+<article class="card">
+  <div class="num">01</div>
+  <h3><a href="./styles/01-minimalism-swiss.html">Minimalism & Swiss Style</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Enterprise apps, dashboards, documentation</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">02</div>
+  <h3><a href="./styles/02-neumorphism.html">Neumorphism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Health/wellness apps, meditation platforms</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">03</div>
+  <h3><a href="./styles/03-glassmorphism.html">Glassmorphism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Modern SaaS, financial dashboards</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">04</div>
+  <h3><a href="./styles/04-brutalism.html">Brutalism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Design portfolios, artistic projects</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">05</div>
+  <h3><a href="./styles/05-3d-and-hyperrealism.html">3D & Hyperrealism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Gaming, product showcase, immersive</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">06</div>
+  <h3><a href="./styles/06-vibrant-and-block-based.html">Vibrant & Block-based</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Startups, creative agencies, gaming</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">07</div>
+  <h3><a href="./styles/07-dark-mode-oled.html">Dark Mode (OLED)</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Night-mode apps, coding platforms</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">08</div>
+  <h3><a href="./styles/08-accessible-and-ethical.html">Accessible & Ethical</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Government, healthcare, education</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">09</div>
+  <h3><a href="./styles/09-claymorphism.html">Claymorphism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Educational apps, children's apps, SaaS</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">10</div>
+  <h3><a href="./styles/10-aurora-ui.html">Aurora UI</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Modern SaaS, creative agencies</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">11</div>
+  <h3><a href="./styles/11-retro-futurism.html">Retro-Futurism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Gaming, entertainment, music platforms</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">12</div>
+  <h3><a href="./styles/12-flat-design.html">Flat Design</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Web apps, mobile apps, startup MVPs</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">13</div>
+  <h3><a href="./styles/13-skeuomorphism.html">Skeuomorphism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Legacy apps, gaming, premium products</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">14</div>
+  <h3><a href="./styles/14-liquid-glass.html">Liquid Glass</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Premium SaaS, high-end e-commerce</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">15</div>
+  <h3><a href="./styles/15-motion-driven.html">Motion-Driven</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Portfolio sites, storytelling platforms</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">16</div>
+  <h3><a href="./styles/16-micro-interactions.html">Micro-interactions</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Mobile apps, touchscreen UIs</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">17</div>
+  <h3><a href="./styles/17-inclusive-design.html">Inclusive Design</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Public services, education, healthcare</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">18</div>
+  <h3><a href="./styles/18-zero-interface.html">Zero Interface</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Voice assistants, AI platforms</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">19</div>
+  <h3><a href="./styles/19-soft-ui-evolution.html">Soft UI Evolution</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Modern enterprise apps, SaaS</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">20</div>
+  <h3><a href="./styles/20-neubrutalism.html">Neubrutalism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Gen Z brands, startups, Figma-style</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">21</div>
+  <h3><a href="./styles/21-bento-box-grid.html">Bento Box Grid</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Dashboards, product pages, portfolios</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">22</div>
+  <h3><a href="./styles/22-y2k-aesthetic.html">Y2K Aesthetic</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Fashion brands, music, Gen Z</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">23</div>
+  <h3><a href="./styles/23-cyberpunk-ui.html">Cyberpunk UI</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Gaming, tech products, crypto apps</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">24</div>
+  <h3><a href="./styles/24-organic-biophilic.html">Organic Biophilic</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Wellness apps, sustainability brands</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">25</div>
+  <h3><a href="./styles/25-ai-native-ui.html">AI-Native UI</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>AI products, chatbots, copilots</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">26</div>
+  <h3><a href="./styles/26-memphis-design.html">Memphis Design</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Creative agencies, music, youth brands</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">27</div>
+  <h3><a href="./styles/27-vaporwave.html">Vaporwave</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Music platforms, gaming, portfolios</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">28</div>
+  <h3><a href="./styles/28-dimensional-layering.html">Dimensional Layering</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Dashboards, card layouts, modals</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">29</div>
+  <h3><a href="./styles/29-exaggerated-minimalism.html">Exaggerated Minimalism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Fashion, architecture, portfolios</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">30</div>
+  <h3><a href="./styles/30-kinetic-typography.html">Kinetic Typography</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Hero sections, marketing sites</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">31</div>
+  <h3><a href="./styles/31-parallax-storytelling.html">Parallax Storytelling</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Brand storytelling, product launches</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">32</div>
+  <h3><a href="./styles/32-swiss-modernism-2-0.html">Swiss Modernism 2.0</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Corporate sites, architecture, editorial</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">33</div>
+  <h3><a href="./styles/33-hud-sci-fi-fui.html">HUD / Sci-Fi FUI</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Sci-fi games, space tech, cybersecurity</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">34</div>
+  <h3><a href="./styles/34-pixel-art.html">Pixel Art</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Indie games, retro tools, creative</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">35</div>
+  <h3><a href="./styles/35-bento-grids.html">Bento Grids</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Product features, dashboards, personal</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">36</div>
+  <h3><a href="./styles/36-spatial-ui-visionos.html">Spatial UI (VisionOS)</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Spatial computing apps, VR/AR</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">37</div>
+  <h3><a href="./styles/37-e-ink-paper.html">E-Ink / Paper</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Reading apps, digital newspapers</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">38</div>
+  <h3><a href="./styles/38-gen-z-chaos-maximalism.html">Gen Z Chaos / Maximalism</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Gen Z lifestyle, music artists</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">39</div>
+  <h3><a href="./styles/39-biomimetic-organic-2-0.html">Biomimetic / Organic 2.0</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Sustainability tech, biotech, health</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">40</div>
+  <h3><a href="./styles/40-anti-polish-raw-aesthetic.html">Anti-Polish / Raw Aesthetic</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Creative portfolios, artist sites</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">41</div>
+  <h3><a href="./styles/41-tactile-digital-deformable-ui.html">Tactile Digital / Deformable UI</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Modern mobile apps, playful brands</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">42</div>
+  <h3><a href="./styles/42-nature-distilled.html">Nature Distilled</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Wellness brands, sustainable products</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">43</div>
+  <h3><a href="./styles/43-interactive-cursor-design.html">Interactive Cursor Design</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Creative portfolios, interactive</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">44</div>
+  <h3><a href="./styles/44-voice-first-multimodal.html">Voice-First Multimodal</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Voice assistants, accessibility apps</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">45</div>
+  <h3><a href="./styles/45-3d-product-preview.html">3D Product Preview</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>E-commerce, furniture, fashion</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">46</div>
+  <h3><a href="./styles/46-gradient-mesh-aurora-evolved.html">Gradient Mesh / Aurora Evolved</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Hero sections, backgrounds, creative</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">47</div>
+  <h3><a href="./styles/47-editorial-grid-magazine.html">Editorial Grid / Magazine</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>News sites, blogs, magazines</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">48</div>
+  <h3><a href="./styles/48-chromatic-aberration-rgb-split.html">Chromatic Aberration / RGB Split</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Music platforms, gaming, tech</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">49</div>
+  <h3><a href="./styles/49-vintage-analog-retro-film.html">Vintage Analog / Retro Film</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Photography, music/vinyl brands</p>
+  <div class="meta"><span class="lang-zh">通用风格</span><span class="lang-sep"> / </span><span class="lang-en">General Styles</span></div>
+</article>
   </div>
 </section>
 <section class="block" aria-label="Landing Page Styles">
-  <h2>Landing Page Styles</h2>
+  <h2><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></h2>
   <div class="grid">
-    <article class="card"><div class="num">50</div><h3><a href="./styles/50-hero-centric-design.html">Hero-Centric Design</a></h3><p>Products with strong visual identity</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">51</div><h3><a href="./styles/51-conversion-optimized.html">Conversion-Optimized</a></h3><p>Lead generation, sales pages</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">52</div><h3><a href="./styles/52-feature-rich-showcase.html">Feature-Rich Showcase</a></h3><p>SaaS, complex products</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">53</div><h3><a href="./styles/53-minimal-and-direct.html">Minimal & Direct</a></h3><p>Simple products, apps</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">54</div><h3><a href="./styles/54-social-proof-focused.html">Social Proof-Focused</a></h3><p>Services, B2C products</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">55</div><h3><a href="./styles/55-interactive-product-demo.html">Interactive Product Demo</a></h3><p>Software, tools</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">56</div><h3><a href="./styles/56-trust-and-authority.html">Trust & Authority</a></h3><p>B2B, enterprise, consulting</p><div class="meta">Landing Page Styles</div></article>
-    <article class="card"><div class="num">57</div><h3><a href="./styles/57-storytelling-driven.html">Storytelling-Driven</a></h3><p>Brands, agencies, nonprofits</p><div class="meta">Landing Page Styles</div></article>
+<article class="card">
+  <div class="num">50</div>
+  <h3><a href="./styles/50-hero-centric-design.html">Hero-Centric Design</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Products with strong visual identity</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">51</div>
+  <h3><a href="./styles/51-conversion-optimized.html">Conversion-Optimized</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Lead generation, sales pages</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">52</div>
+  <h3><a href="./styles/52-feature-rich-showcase.html">Feature-Rich Showcase</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>SaaS, complex products</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">53</div>
+  <h3><a href="./styles/53-minimal-and-direct.html">Minimal & Direct</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Simple products, apps</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">54</div>
+  <h3><a href="./styles/54-social-proof-focused.html">Social Proof-Focused</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Services, B2C products</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">55</div>
+  <h3><a href="./styles/55-interactive-product-demo.html">Interactive Product Demo</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Software, tools</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">56</div>
+  <h3><a href="./styles/56-trust-and-authority.html">Trust & Authority</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>B2B, enterprise, consulting</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">57</div>
+  <h3><a href="./styles/57-storytelling-driven.html">Storytelling-Driven</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Brands, agencies, nonprofits</p>
+  <div class="meta"><span class="lang-zh">落地页风格</span><span class="lang-sep"> / </span><span class="lang-en">Landing Page Styles</span></div>
+</article>
   </div>
 </section>
 <section class="block" aria-label="BI/Analytics Dashboard Styles">
-  <h2>BI/Analytics Dashboard Styles</h2>
+  <h2><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></h2>
   <div class="grid">
-    <article class="card"><div class="num">58</div><h3><a href="./styles/58-data-dense-dashboard.html">Data-Dense Dashboard</a></h3><p>Complex data analysis</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">59</div><h3><a href="./styles/59-heat-map-and-heatmap-style.html">Heat Map & Heatmap Style</a></h3><p>Geographic/behavior data</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">60</div><h3><a href="./styles/60-executive-dashboard.html">Executive Dashboard</a></h3><p>C-suite summaries</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">61</div><h3><a href="./styles/61-real-time-monitoring.html">Real-Time Monitoring</a></h3><p>Operations, DevOps</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">62</div><h3><a href="./styles/62-drill-down-analytics.html">Drill-Down Analytics</a></h3><p>Detailed exploration</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">63</div><h3><a href="./styles/63-comparative-analysis-dashboard.html">Comparative Analysis Dashboard</a></h3><p>Side-by-side comparisons</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">64</div><h3><a href="./styles/64-predictive-analytics.html">Predictive Analytics</a></h3><p>Forecasting, ML insights</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">65</div><h3><a href="./styles/65-user-behavior-analytics.html">User Behavior Analytics</a></h3><p>UX research, product analytics</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">66</div><h3><a href="./styles/66-financial-dashboard.html">Financial Dashboard</a></h3><p>Finance, accounting</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
-    <article class="card"><div class="num">67</div><h3><a href="./styles/67-sales-intelligence-dashboard.html">Sales Intelligence Dashboard</a></h3><p>Sales teams, CRM</p><div class="meta">BI/Analytics Dashboard Styles</div></article>
+<article class="card">
+  <div class="num">58</div>
+  <h3><a href="./styles/58-data-dense-dashboard.html">Data-Dense Dashboard</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Complex data analysis</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">59</div>
+  <h3><a href="./styles/59-heat-map-and-heatmap-style.html">Heat Map & Heatmap Style</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Geographic/behavior data</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">60</div>
+  <h3><a href="./styles/60-executive-dashboard.html">Executive Dashboard</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>C-suite summaries</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">61</div>
+  <h3><a href="./styles/61-real-time-monitoring.html">Real-Time Monitoring</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Operations, DevOps</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">62</div>
+  <h3><a href="./styles/62-drill-down-analytics.html">Drill-Down Analytics</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Detailed exploration</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">63</div>
+  <h3><a href="./styles/63-comparative-analysis-dashboard.html">Comparative Analysis Dashboard</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Side-by-side comparisons</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">64</div>
+  <h3><a href="./styles/64-predictive-analytics.html">Predictive Analytics</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Forecasting, ML insights</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">65</div>
+  <h3><a href="./styles/65-user-behavior-analytics.html">User Behavior Analytics</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>UX research, product analytics</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">66</div>
+  <h3><a href="./styles/66-financial-dashboard.html">Financial Dashboard</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Finance, accounting</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
+<article class="card">
+  <div class="num">67</div>
+  <h3><a href="./styles/67-sales-intelligence-dashboard.html">Sales Intelligence Dashboard</a></h3>
+  <p><span class="lang-zh">适用：</span><span class="lang-en">Best for: </span>Sales teams, CRM</p>
+  <div class="meta"><span class="lang-zh">BI / 分析看板风格</span><span class="lang-sep"> / </span><span class="lang-en">BI/Analytics Dashboard Styles</span></div>
+</article>
   </div>
 </section>
   </main>
 
-  <footer class="container" role="contentinfo">基于 ui-ux-pro-max 技能描述构建。下一步可按风格生成更具体的行业版本页面（如 SaaS/Fintech/Healthcare）。</footer>
+  <footer class="container" role="contentinfo"><span class="lang-zh">基于 ui-ux-pro-max 技能描述构建。下一步可按风格生成更具体的行业版本页面（如 SaaS/Fintech/Healthcare）。</span><span class="lang-sep"> / </span><span class="lang-en">Built from ui-ux-pro-max skill descriptions. Next step: generate industry-specific variants for each style (e.g., SaaS / Fintech / Healthcare).</span></footer>
+
+  <script>
+    (() => {
+      const KEY = 'uipro_lang_mode';
+      const body = document.body;
+      const btns = Array.from(document.querySelectorAll('.lang-btn'));
+      const valid = new Set(['zh', 'en', 'bi']);
+      const saved = localStorage.getItem(KEY);
+      const initial = valid.has(saved) ? saved : 'bi';
+
+      function setMode(mode) {
+        if (!valid.has(mode)) return;
+        body.setAttribute('data-lang', mode);
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === mode)));
+        localStorage.setItem(KEY, mode);
+      }
+
+      btns.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.lang)));
+      setMode(initial);
+    })();
+  </script>
 </body>
 </html>

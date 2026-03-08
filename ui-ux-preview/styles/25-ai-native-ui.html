@@ -5,40 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>25 - AI-Native UI</title>
   <style>
-    :root {
-      --bg: #f8f7ff;
-      --surface: #ffffff;
-      --text: #1f1b35;
-      --muted: #4c4570;
-      --line: #d8dee5;
-      --accent: #6d28d9;
-      --accent-2: #5b21b6;
-      --focus: #4c1d95;
-      --tint: #ddd6fe;
-      --radius: 20px;
-      --shadow: 0 16px 30px rgba(91,33,182,.18);
-      --pattern: linear-gradient(130deg, #faf9ff 0%, var(--bg) 65%);
-    }
+    :root { --bg:#f8f7ff; --surface:#ffffff; --text:#1f1b35; --muted:#4c4570; --line:#d8dee5; --accent:#6d28d9; --accent-2:#5b21b6; --focus:#4c1d95; --tint:#ddd6fe; --radius:20px; --shadow:0 16px 30px rgba(91,33,182,.18); --pattern:linear-gradient(130deg, #faf9ff 0%, var(--bg) 65%); }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe Print", "Comic Sans MS", cursive;
-      color: var(--text);
-      background: var(--pattern);
-      line-height: 1.62;
-    }
+    body { margin: 0; font-family: "Segoe Print", "Comic Sans MS", cursive; color: var(--text); background: var(--pattern); line-height: 1.62; }
     .wrap { width: min(1120px, 92vw); margin: 0 auto; padding: 1.8rem 0; }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1rem;
-    }
-    .hero {
-      background: linear-gradient(145deg, #fff 0%, color-mix(in srgb, var(--tint) 35%, #fff 65%) 100%);
-    }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+    .hero { background: linear-gradient(145deg, #fff 0%, color-mix(in srgb, var(--tint) 35%, #fff 65%) 100%); }
     .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: .78rem; color: var(--muted); }
     h1 { margin: .35rem 0 .45rem; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.06; font-family: "Copperplate", "Papyrus", fantasy; }
     h2 { margin: 0 0 .45rem; font-size: 1.08rem; }
@@ -54,8 +26,17 @@
     .palette { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:.55rem; }
     .sw { border:1px solid var(--line); border-radius:10px; min-height:64px; padding:.45rem; font-size:.8rem; }
     .sw strong { display:block; margin-bottom:.2rem; font-size:.74rem; }
-    a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(2,1fr); } }
+    .demo-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:1rem; }
+    .demo-card { border:1px solid var(--line); border-radius: calc(var(--radius) - 4px); padding:.8rem; background: #fff; }
+    .demo-btns { display:flex; gap:.6rem; flex-wrap:wrap; margin:.45rem 0 .7rem; }
+    .btn-primary { border:0; border-radius:10px; padding:.55rem .85rem; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+    .btn-secondary { border:1px solid var(--line); border-radius:10px; padding:.55rem .85rem; background:#fff; color:var(--text); font-weight:600; cursor:pointer; }
+    .input { width:100%; padding:.58rem .65rem; border:1px solid var(--line); border-radius:10px; margin-top:.35rem; }
+    .kpi { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; }
+    .kpi .item { border:1px dashed var(--line); border-radius:10px; padding:.6rem; }
+    .kpi strong { display:block; font-size:1.05rem; color:var(--text); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns:1fr; } .palette { grid-template-columns:repeat(2,1fr); } .demo-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -66,9 +47,7 @@
         <h1>AI-Native UI</h1>
         <p>第二轮精修：强调该风格的独特视觉语气，同时保持 ui-ux-pro-max 的可访问性与交付规范。</p>
         <p class="meta">Best for: AI products, chatbots, copilots</p>
-        <div class="chips">
-          <span class="chip">Native</span>
-        </div>
+        <div class="chips"><span class="chip">Native</span></div>
         <a class="back" href="../index.html">返回导航站</a>
       </article>
       <aside class="panel" aria-label="风格策略卡">
@@ -82,35 +61,36 @@
     </section>
 
     <section class="grid">
-      <article class="panel">
-        <h2>内容结构建议</h2>
-        <p>采用“价值主张 → 关键信息块 → 行动路径”的结构，确保用户在短时间内理解页面目标。</p>
-      </article>
-      <article class="panel">
-        <h2>排版建议</h2>
-        <ul>
-          <li>标题和正文层级差值清晰，避免同级竞争。</li>
-          <li>正文行高 1.5-1.75，每行长度控制在可读范围。</li>
-          <li>关键数字或标签尽量与文本形成视觉锚点。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h2>可访问性检查</h2>
-        <ul>
-          <li>正文对比度 >= 4.5:1，关键控件对比度更高。</li>
-          <li>键盘导航可达，焦点态在浅/深背景都清晰。</li>
-          <li>375px/768px/1024px 断点下无横向滚动。</li>
-        </ul>
-      </article>
-      <article class="panel">
-        <h2>反模式</h2>
-        <ul>
-          <li>视觉效果喧宾夺主，影响核心信息读取。</li>
-          <li>状态样式仅靠颜色变化，缺少形态/文字辅助。</li>
-          <li>模块间距节奏不一致，破坏整体可扫描性。</li>
-        </ul>
-      </article>
+      <article class="panel"><h2>内容结构建议</h2><p>采用“价值主张 → 关键信息块 → 行动路径”的结构，确保用户在短时间内理解页面目标。</p></article>
+      <article class="panel"><h2>排版建议</h2><ul><li>标题和正文层级差值清晰，避免同级竞争。</li><li>正文行高 1.5-1.75，每行长度控制在可读范围。</li><li>关键数字或标签尽量与文本形成视觉锚点。</li></ul></article>
+      <article class="panel"><h2>可访问性检查</h2><ul><li>正文对比度 >= 4.5:1，关键控件对比度更高。</li><li>键盘导航可达，焦点态在浅/深背景都清晰。</li><li>375px/768px/1024px 断点下无横向滚动。</li></ul></article>
+      <article class="panel"><h2>反模式</h2><ul><li>视觉效果喧宾夺主，影响核心信息读取。</li><li>状态样式仅靠颜色变化，缺少形态/文字辅助。</li><li>模块间距节奏不一致，破坏整体可扫描性。</li></ul></article>
     </section>
+
+    <section class="panel">
+  <h2>示例组件区</h2>
+  <div class="demo-grid">
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">操作组件</h3>
+      <p style="margin:0;">展示按钮层级与表单输入状态。</p>
+      <div class="demo-btns">
+        <button class="btn-primary" type="button">Primary Action</button>
+        <button class="btn-secondary" type="button">Secondary</button>
+      </div>
+      <label for="demo-input-25" style="font-size:.9rem; color:var(--muted);">示例输入</label>
+      <input id="demo-input-25" class="input" type="text" placeholder="输入关键词，例如：AI-Native UI">
+    </div>
+    <div class="demo-card">
+      <h3 style="margin:0 0 .35rem;">数据组件</h3>
+      <div class="kpi">
+        <div class="item"><span>CTR</span><strong>6.8%</strong></div>
+        <div class="item"><span>Conv.</span><strong>3.2%</strong></div>
+        <div class="item"><span>Engagement</span><strong>+18%</strong></div>
+        <div class="item"><span>NPS</span><strong>52</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
 
     <section class="panel">
       <h2>风格色板（示例）</h2>
@@ -124,3 +104,4 @@
   </main>
 </body>
 </html>
+
