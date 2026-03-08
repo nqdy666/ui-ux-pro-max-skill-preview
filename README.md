@@ -112,18 +112,15 @@ python -m http.server 5500
 > 当前环境缺少可用浏览器截图命令，暂未自动生成图片。
 > 你可以把截图放到 `docs/images/`，然后按下面方式展示：
 
-```md
+
 ## 页面截图
 
 ### 导航页
 ![导航页](docs/images/index.png)
 
 ### Minimalism & Swiss Style
-![Style 01](docs/images/style-01.png)
+![01-minimalism-swiss](docs/images/style-01.png)
 
-### Neumorphism
-![Style 02](docs/images/style-02.png)
+### Aurora
+![10-aurora](docs/images/style-10.png)
 
-### Data-Dense Dashboard
-![Style 58](docs/images/style-58.png)
-```
